@@ -67,9 +67,24 @@ The form sends with PHP `mail()` to `ujumbe@accskenya.org`, with a copy to `accs
 
 No SMTP password is stored in the project. If you later want authenticated SMTP on Namecheap, the handler can be switched once the mailbox credentials are available.
 
-## Deployment
+## Namecheap deployment
 
-Nothing has been uploaded to `https://accskenya.org`. Upload only after you confirm the local preview is approved.
+Nothing has been uploaded to `https://accskenya.org`. A ready-to-upload package is generated at:
+
+```text
+deploy/accs-website.zip
+```
+
+Steps:
+
+1. In cPanel, back up the current `public_html` folder first.
+2. Remove or move the old WordPress files out of `public_html` (`wp-admin`, `wp-content`, `wp-includes`, `wp-config.php`, old `.htaccess`, etc.). The old database can be left in place; this site does not use it.
+3. Upload the **contents** of `accs-website.zip` directly into `public_html`. Do not create an extra folder inside `public_html`.
+4. In cPanel → **Select PHP Version**, choose PHP 8.1 or newer (8.3 recommended). Keep the default `mail()` support enabled for the contact form.
+5. Set files to `644` and folders to `755`.
+6. Test `https://accskenya.org/`, `/about.php`, `/contact.php`, `/blog.php`, `/sitemap.php`, `/feed.php`, and submit a contact enquiry.
+
+The package excludes `reference/`, the original long-name uploads, old theme CSS/JS, and `.git`. Only the files the live site needs are included.
 
 A full backup of the previous WordPress project is at:
 
