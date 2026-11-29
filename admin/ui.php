@@ -13,6 +13,7 @@ function admin_header(string $title): void {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title><?php echo e($title . ' | ACCS Blog Admin'); ?></title>
+<link rel="icon" href="<?php echo e(image('favicon')); ?>" sizes="any">
 <link rel="stylesheet" href="<?php echo e(asset('admin.css')); ?>">
 </head>
 <body>
