@@ -7,6 +7,7 @@ render_page('blog', [
 	'page_title'       => 'Insights, Trends & Expert Opinions | ACCS Blog',
 	'page_description' => 'Read ACCS articles on corporate leadership, technology, productivity, ISO certification and career development in Africa.',
 	'page_image'       => image('conference'),
+	'page_image_alt'   => 'ACCS networking conference',
 	'canonical_path'   => 'blog.php',
 	'active_nav'       => 'blog',
 ]);

@@ -71,6 +71,10 @@ function post_url(array $post): string {
 	return site_url('blog-post.php?slug=' . rawurlencode($post['slug']));
 }
 
+function post_canonical_url(array $post): string {
+	return canonical_url('blog-post.php?slug=' . rawurlencode($post['slug']));
+}
+
 /**
  * Tiny Markdown subset: headings, lists, links and bold.
  */

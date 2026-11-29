@@ -6,6 +6,11 @@ declare(strict_types=1);
  *
  * To change a photo, replace the matching file in /uploads/site/ with the
  * same filename. No page code needs to be edited.
+ *
+ * SITE_URL is the current request URL (used for local preview links).
+ * CANONICAL_URL is the public production URL (used for SEO, sitemap and feed).
+ * Override CANONICAL_URL with the SITE_CANONICAL_URL environment variable if
+ * the site is ever served from a different public domain.
  */
 
 $host      = $_SERVER['HTTP_HOST'] ?? '127.0.0.1:8082';
@@ -15,6 +20,9 @@ $is_https  = $forwarded === 'https' || (!empty($_SERVER['HTTPS']) && $_SERVER['H
 if (!defined('SITE_URL')) {
 	define('SITE_URL', ($is_https ? 'https' : 'http') . '://' . $host);
 }
+
+$canonical_base = getenv('SITE_CANONICAL_URL') ?: 'https://accskenya.org';
+define('CANONICAL_URL', rtrim($canonical_base, '/'));
 
 define('SITE_NAME', 'Africa Centre for Corporate Studies');
 define('SITE_TAGLINE', 'Promoting Excellence in Corporate Performance');
@@ -57,8 +65,21 @@ if (!function_exists('image')) {
 	}
 }
 
+if (!function_exists('canonical_image')) {
+	function canonical_image(string $key): string {
+		global $images;
+		return CANONICAL_URL . '/uploads/site/' . ($images[$key] ?? $key);
+	}
+}
+
 if (!function_exists('site_url')) {
 	function site_url(string $path = ''): string {
 		return SITE_URL . '/' . ltrim($path, '/');
+	}
+}
+
+if (!function_exists('canonical_url')) {
+	function canonical_url(string $path = ''): string {
+		return CANONICAL_URL . '/' . ltrim($path, '/');
 	}
 }

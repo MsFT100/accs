@@ -17,7 +17,7 @@ Open **http://127.0.0.1:8082** (use `127.0.0.1`, not `localhost`).
 - `index.php` — home
 - `about.php` — about ACCS
 - `services.php` — corporate training, tech innovation, smart tech, seminars and ISO support
-- `product.php` / `courses.php` — professional short courses
+- `product.php` — professional short courses (`courses.php` redirects here)
 - `blog.php` — article listing
 - `blog-post.php?slug=...` — single article
 - `contact.php` — contact details, map and enquiry form

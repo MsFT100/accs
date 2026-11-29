@@ -1,12 +1,7 @@
 <?php
 declare(strict_types=1);
 
-require_once __DIR__ . '/includes/functions.php';
+require_once __DIR__ . '/includes/config.php';
 
-render_page('courses', [
-	'page_title'       => 'Professional Short Courses in Kenya | ACCS',
-	'page_description' => 'Browse ACCS professional short courses in management, finance, ICT, technical training and ISO certification for career growth.',
-	'page_image'       => image('courses'),
-	'canonical_path'   => 'courses.php',
-	'active_nav'       => 'courses',
-]);
+header('Location: ' . site_url('product.php'), true, 301);
+exit;
