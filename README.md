@@ -49,6 +49,27 @@ Supported formatting: `##` and `###` headings, `-` bullet lists, **bold** and `[
 
 To add a post, copy an existing `.md` file, give it a new filename (for example `2026-12-01-new-title.md`) and edit the fields. The blog orders posts by `date`, newest first.
 
+## Blog admin
+
+A lightweight password-protected editor is included at:
+
+```text
+https://accskenya.org/admin/
+```
+
+There is no database. Posts are still stored as `.md` files in `content/posts/`, but you can create, edit and delete them from a browser.
+
+First-time setup:
+
+1. Open `admin/.setup-token` from the original `deploy/accs-website.zip` on your computer. This is your one-time setup code; it is blocked from web access by `admin/.htaccess`.
+2. Visit `https://accskenya.org/admin/setup.php`.
+3. Enter the setup code and choose a password of at least 10 characters.
+4. You will be signed in automatically. afterwards use `https://accskenya.org/admin/`.
+
+To reset a forgotten password, delete `admin/.password` from the server and visit `admin/setup.php` again with the same setup code from your original zip.
+
+The admin area is `noindex, nofollow` and is disallowed in `robots.txt`. Only you should have the password; the separate image editor only replaces image files in `uploads/site/`.
+
 ## Changing images safely
 
 The image editor only needs to replace files in `uploads/site/`, keeping the same filename:

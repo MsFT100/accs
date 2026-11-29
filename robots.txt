@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /admin/
 Disallow: /contact-send.php
 Disallow: /includes/
 Disallow: /content/
