@@ -25,6 +25,7 @@ $canonical   = site_url($canonical_path ?? '');
 <meta name="twitter:description" content="<?php echo e($description); ?>">
 <meta name="twitter:image" content="<?php echo e($share_image); ?>">
 <link rel="icon" href="<?php echo e(image('favicon')); ?>" sizes="any">
+<link rel="stylesheet" href="<?php echo e(asset('site.css')); ?>">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
