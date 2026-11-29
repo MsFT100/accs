@@ -1,0 +1,78 @@
+# ACCS — plain PHP website
+
+This is a lightweight, database-free replacement for the old WordPress site. It keeps the ACCS copy, branding, images, header, footer, blog and contact form.
+
+## Local preview
+
+PHP is not installed on this computer, so use the temporary Docker container:
+
+```powershell
+docker run --rm -p 127.0.0.1:8082:80 -v "C:/Users/lenno/repos/wordpressAccs:/var/www/html" php:8.3-apache
+```
+
+Open **http://127.0.0.1:8082** (use `127.0.0.1`, not `localhost`).
+
+## Pages
+
+- `index.php` — home
+- `about.php` — about ACCS
+- `services.php` — corporate training, tech innovation, smart tech, seminars and ISO support
+- `product.php` / `courses.php` — professional short courses
+- `blog.php` — article listing
+- `blog-post.php?slug=...` — single article
+- `contact.php` — contact details, map and enquiry form
+- `tech-hub-program.php` — Tech-HUB and African Pool Pros
+- `contact-send.php` — form handler (not linked directly)
+
+Shared header, footer and SEO output live in `includes/`. Page copy lives in `content/`.
+
+## Editing blog posts
+
+Each post is one small text file in `content/posts/`. Only you need to edit these.
+
+```text
+title: Your article title
+date: 2026-11-20
+category: Leadership
+excerpt: A short summary shown on the blog listing.
+image: seminar
+alt: Descriptive alt text for the image
+---
+## Section heading
+
+Your article text here.
+```
+
+Allowed image values: `hero`, `about`, `courses`, `seminar`, `webinar`, `conference`, `tech`.
+
+Supported formatting: `##` and `###` headings, `-` bullet lists, **bold** and `[links](https://...)`.
+
+To add a post, copy an existing `.md` file, give it a new filename (for example `2026-12-01-new-title.md`) and edit the fields. The blog orders posts by `date`, newest first.
+
+## Changing images safely
+
+The image editor only needs to replace files in `uploads/site/`, keeping the same filename:
+
+```text
+hero.jpg        about.jpg       courses.jpg
+seminar.jpg     webinar.jpg     conference.jpg
+tech.jpg        logo.png        favicon.ico
+```
+
+The page code never references the original long WordPress filenames. The map is in `includes/config.php`, so swapping a photo does not require editing any page.
+
+## Contact form enquiries
+
+The form sends with PHP `mail()` to `ujumbe@accskenya.org`, with a copy to `accs.co.ke@gmail.com`. Recipients, phone numbers and the address are configured in `includes/config.php`.
+
+No SMTP password is stored in the project. If you later want authenticated SMTP on Namecheap, the handler can be switched once the mailbox credentials are available.
+
+## Deployment
+
+Nothing has been uploaded to `https://accskenya.org`. Upload only after you confirm the local preview is approved.
+
+A full backup of the previous WordPress project is at:
+
+```text
+C:\Users\lenno\repos\wordpressAccs-backup-20261129.zip
+```

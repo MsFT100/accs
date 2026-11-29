@@ -1,0 +1,64 @@
+<?php
+declare(strict_types=1);
+
+/**
+ * Central site configuration.
+ *
+ * To change a photo, replace the matching file in /uploads/site/ with the
+ * same filename. No page code needs to be edited.
+ */
+
+$host      = $_SERVER['HTTP_HOST'] ?? '127.0.0.1:8082';
+$forwarded = $_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '';
+$is_https  = $forwarded === 'https' || (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off');
+
+if (!defined('SITE_URL')) {
+	define('SITE_URL', ($is_https ? 'https' : 'http') . '://' . $host);
+}
+
+define('SITE_NAME', 'Africa Centre for Corporate Studies');
+define('SITE_TAGLINE', 'Promoting Excellence in Corporate Performance');
+define('SITE_EMAIL', 'ujumbe@accskenya.org');
+define('SITE_EMAIL_2', 'accs.co.ke@gmail.com');
+define('SITE_PHONE_1', '+254 722 786 910');
+define('SITE_PHONE_1_LINK', 'tel:+254722786910');
+define('SITE_PHONE_2', '+254 20 266 3120');
+define('SITE_PHONE_2_LINK', 'tel:+254202663120');
+define('SITE_ADDRESS', 'Red Commercial Complex, Duldul Phase 1, Mombasa Road, Nairobi, Kenya');
+
+$images = array(
+	'hero'        => 'hero.jpg',
+	'about'       => 'about.jpg',
+	'courses'     => 'courses.jpg',
+	'seminar'     => 'seminar.jpg',
+	'webinar'     => 'webinar.jpg',
+	'conference'  => 'conference.jpg',
+	'tech'        => 'tech.jpg',
+	'logo'        => 'logo.png',
+	'favicon'     => 'favicon.ico',
+);
+
+if (!function_exists('e')) {
+	function e(string $value): string {
+		return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+	}
+}
+
+if (!function_exists('asset')) {
+	function asset(string $path): string {
+		return SITE_URL . '/assets/' . ltrim($path, '/');
+	}
+}
+
+if (!function_exists('image')) {
+	function image(string $key): string {
+		global $images;
+		return SITE_URL . '/uploads/site/' . ($images[$key] ?? $key);
+	}
+}
+
+if (!function_exists('site_url')) {
+	function site_url(string $path = ''): string {
+		return SITE_URL . '/' . ltrim($path, '/');
+	}
+}
