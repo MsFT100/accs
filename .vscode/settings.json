@@ -1,0 +1,8 @@
+{
+	"phpserver.ip": "localhost",
+	"phpserver.port": 8000,
+	"phpserver.relativePath": ".",
+	"phpserver.phpPath": "C:\\Users\\lenno\\Downloads\\php-8.6.0-Win32-vs18-x64\\php.exe",
+	"phpserver.phpConfigPath": "",
+	"phpserver.autoOpenOnReload": true
+}

@@ -1,5 +1,27 @@
-<section class="hero" aria-labelledby="hero-title">
-	<div class="hero__image" style="background-image: url('<?php echo e(image('hero')); ?>');"></div>
+<?php
+$carousel_images = glob(__DIR__ . '/../uploads/corousel/*') ?: [];
+$carousel_images = array_values(array_filter($carousel_images, static function ($path) {
+	return is_file($path) && preg_match('/\.(?:jpe?g|png|webp)$/i', $path);
+}));
+usort($carousel_images, static function ($a, $b) {
+	return strnatcasecmp(basename($a), basename($b));
+});
+?>
+
+<section class="hero" data-carousel role="region" aria-roledescription="carousel" aria-labelledby="hero-title">
+	<div class="hero__image">
+		<?php if ($carousel_images) : ?>
+			<?php foreach ($carousel_images as $index => $carousel_image) : ?>
+				<div class="hero__slide<?php echo $index === 0 ? ' is-active' : ''; ?>" role="group" aria-roledescription="slide" aria-hidden="<?php echo $index === 0 ? 'false' : 'true'; ?>" aria-label="<?php echo e('Slide ' . ($index + 1) . ' of ' . count($carousel_images)); ?>">
+					<img src="<?php echo e(site_url('uploads/corousel/' . rawurlencode(basename($carousel_image)))); ?>" alt="" loading="<?php echo $index === 0 ? 'eager' : 'lazy'; ?>">
+				</div>
+			<?php endforeach; ?>
+		<?php else : ?>
+			<div class="hero__slide is-active" aria-hidden="false">
+				<img src="<?php echo e(image('hero')); ?>" alt="">
+			</div>
+		<?php endif; ?>
+	</div>
 	<div class="hero__overlay"></div>
 	<div class="container hero__content">
 		<p class="eyebrow">Training &amp; Consulting in Africa</p>
@@ -12,6 +34,15 @@
 			<a class="btn btn--gold" href="#courses">Explore Courses</a>
 			<a class="btn btn--outline" href="#contact">Contact Us</a>
 		</div>
+		<?php if (count($carousel_images) > 1) : ?>
+			<div class="hero__carousel-controls">
+				<div class="hero__carousel-indicators" role="group" aria-label="Choose a hero slide">
+					<?php foreach ($carousel_images as $index => $carousel_image) : ?>
+						<button class="hero__carousel-indicator<?php echo $index === 0 ? ' is-active' : ''; ?>" type="button" data-carousel-slide="<?php echo $index; ?>" aria-label="<?php echo e('Show slide ' . ($index + 1)); ?>" aria-current="<?php echo $index === 0 ? 'true' : 'false'; ?>"></button>
+					<?php endforeach; ?>
+				</div>
+			</div>
+		<?php endif; ?>
 	</div>
 </section>
 
@@ -117,10 +148,13 @@
 			</div>
 			<div class="hero__actions">
 				<a class="btn btn--gold" href="https://africanpoolpros.com" target="_blank" rel="noopener">Visit African Pool Pros</a>
+				<a class="btn btn--outline" href="https://play.google.com/store/apps/details?id=com.msft.africanpoolpros" target="_blank" rel="noopener">Get it on Google Play</a>
 				<a class="btn btn--outline" href="https://africanpoolpros.com/downloads/AfricanPoolPros.apk" target="_blank" rel="noopener">Download Game</a>
 			</div>
 		</div>
-		<div class="pool__mark" aria-hidden="true"><span>8</span></div>
+		<div class="pool__logo">
+			<img src="<?php echo e(site_url('uploads/2026/11/africanpoolpros_logo.jpg') . '?v=' . filemtime(__DIR__ . '/../uploads/2026/11/africanpoolpros_logo.jpg')); ?>" alt="African Pool Pros logo" loading="lazy">
+		</div>
 	</div>
 </section>
 

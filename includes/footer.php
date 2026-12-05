@@ -49,5 +49,5 @@
 		</div>
 	</div>
 
-	<script src="<?php echo e(asset('site.js')); ?>" defer></script>
+	<script src="<?php echo e(asset('site.js') . '?v=' . filemtime(__DIR__ . '/../assets/site.js')); ?>" defer></script>
 </footer>

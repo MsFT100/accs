@@ -47,10 +47,13 @@
 			</div>
 			<div class="hero__actions">
 				<a class="btn btn--gold" href="https://africanpoolpros.com" target="_blank" rel="noopener">Visit African Pool Pros</a>
+				<a class="btn btn--outline" href="https://play.google.com/store/apps/details?id=com.msft.africanpoolpros" target="_blank" rel="noopener">Get it on Google Play</a>
 				<a class="btn btn--outline" href="https://africanpoolpros.com/downloads/AfricanPoolPros.apk" target="_blank" rel="noopener">Download Game (APK)</a>
 			</div>
 		</div>
-		<div class="pool__mark" aria-hidden="true"><span>8</span></div>
+		<div class="pool__logo">
+			<img src="<?php echo e(site_url('uploads/2026/11/africanpoolpros_logo.jpg') . '?v=' . filemtime(__DIR__ . '/../uploads/2026/11/africanpoolpros_logo.jpg')); ?>" alt="African Pool Pros logo" loading="lazy">
+		</div>
 	</div>
 </section>
 

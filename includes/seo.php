@@ -227,7 +227,7 @@ $json_flags = JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | J
 <?php endif; ?>
 
 <link rel="icon" href="<?php echo e(image('favicon')); ?>" sizes="any">
-<link rel="stylesheet" href="<?php echo e(asset('site.css')); ?>">
+<link rel="stylesheet" href="<?php echo e(asset('site.css') . '?v=' . filemtime(__DIR__ . '/../assets/site.css')); ?>">
 <script type="application/ld+json">
 <?php echo json_encode($schema, $json_flags); ?>
 </script>

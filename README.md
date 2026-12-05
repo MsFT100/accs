@@ -82,6 +82,8 @@ tech.jpg        logo.png        favicon.ico
 
 The page code never references the original long WordPress filenames. The map is in `includes/config.php`, so swapping a photo does not require editing any page.
 
+The homepage carousel loads supported image files from `uploads/corousel/`. The African Pool Pros logo used on the home and Tech-HUB pages is `uploads/2026/11/africanpoolpros_logo.jpg`; both are included in the deployment archive.
+
 ## Contact form enquiries
 
 The form sends with PHP `mail()` to `ujumbe@accskenya.org`, with a copy to `accs.co.ke@gmail.com`. Recipients, phone numbers and the address are configured in `includes/config.php`.
@@ -105,7 +107,7 @@ Steps:
 5. Set files to `644` and folders to `755`.
 6. Test `https://accskenya.org/`, `/about.php`, `/contact.php`, `/blog.php`, `/sitemap.php`, `/feed.php`, and submit a contact enquiry.
 
-The package excludes `reference/`, the original long-name uploads, old theme CSS/JS, and `.git`. Only the files the live site needs are included.
+The package excludes `reference/`, unrelated original long-name uploads, old theme CSS/JS, `.vscode/`, and `.git`. It includes the homepage carousel images and African Pool Pros logo referenced by the live pages.
 
 A full backup of the previous WordPress project is at:
 
