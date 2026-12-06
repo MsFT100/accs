@@ -19,7 +19,7 @@ if (!function_exists('seo_date')) {
 }
 
 $title       = $page_title ?? SITE_NAME . ' | ' . SITE_TAGLINE;
-$description = $page_description ?? 'ACCS delivers corporate training, tech innovation, seminars and ISO certification support in Kenya. Established 2012, serving 100+ corporate clients.';
+$description = $page_description ?? 'ACCS is a NITA-recognised corporate training and consulting provider in Kenya, delivering courses, policy development, smart tech, seminars and ISO support.';
 $share_image = $page_image ?? image('hero');
 $share_alt   = $page_image_alt ?? SITE_NAME;
 
@@ -48,6 +48,7 @@ $nav_labels = array(
 	'about'    => 'About Us',
 	'services' => 'Services',
 	'courses'  => 'Courses',
+	'downloads' => 'Downloads',
 	'blog'     => 'Blog',
 	'tech'     => 'Tech-HUB Program',
 	'contact'  => 'Contact Us',
@@ -74,6 +75,24 @@ $organization = array(
 	'url'         => canonical_url(),
 	'email'       => SITE_EMAIL,
 	'telephone'   => '+254722786910',
+	'identifier'  => array(
+		array(
+			'@type'      => 'PropertyValue',
+			'propertyID' => 'NITA registration number',
+			'value'      => NITA_REG_NO,
+		),
+	),
+	'hasCredential' => array(
+		'@type'              => 'EducationalOccupationalCredential',
+		'name'               => 'NITA-recognised training provider',
+		'credentialCategory' => 'Accreditation',
+		'identifier'         => NITA_REG_NO,
+		'recognizedBy'       => array(
+			'@type' => 'Organization',
+			'name'  => NITA_NAME,
+			'url'   => NITA_URL,
+		),
+	),
 	'logo'        => array('@id' => canonical_url() . '#logo'),
 	'address'     => array(
 		'@type'           => 'PostalAddress',
@@ -141,6 +160,19 @@ if ($has_breadcrumbs) {
 }
 
 $graph = array($organization, $logo, $website, $primary_image, $webpage);
+
+if (!empty($page_service) && is_array($page_service)) {
+	$graph[] = array_merge(
+		array(
+			'@type'      => 'Service',
+			'@id'        => $canonical . '#service',
+			'provider'   => array('@id' => canonical_url() . '#organization'),
+			'areaServed' => 'Kenya',
+			'url'        => $canonical,
+		),
+		$page_service
+	);
+}
 
 if ($og_type === 'article' && $published) {
 	$graph[] = array(

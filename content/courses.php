@@ -12,6 +12,7 @@
 		<div>
 			<p class="kicker">Course areas</p>
 			<h2>Build Skills That Move Careers Forward</h2>
+			<p class="lead">We offer industry-specific courses in:</p>
 			<ul class="list-clean">
 				<li>Management &amp; Leadership</li>
 				<li>Finance &amp; Investment</li>
@@ -25,6 +26,11 @@
 	</div>
 </section>
 
+<?php
+$nita_variant = 'bar';
+include __DIR__ . '/partials/nita.php';
+?>
+
 <section class="section section--tinted">
 	<div class="container">
 		<p class="kicker">Certification</p>
@@ -34,6 +40,10 @@
 			<div style="border-color: var(--line);"><strong>ISO 14001:2015</strong><span>Environmental Management</span></div>
 			<div style="border-color: var(--line);"><strong>ISO 45001:2018</strong><span>Occupational Health &amp; Safety</span></div>
 			<div style="border-color: var(--line);"><strong>ISO 22000:2018</strong><span>Food Safety Management</span></div>
+		</div>
+		<p>Our ISO training and consultancy services help organizations improve compliance, enhance efficiency, and boost customer confidence.</p>
+		<div class="section-actions">
+			<a class="btn btn--green" href="<?php echo e(site_url('contact.php?service=' . rawurlencode('ISO Certification Support'))); ?>">Discuss Certification</a>
 		</div>
 	</div>
 </section>

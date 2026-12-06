@@ -10,13 +10,15 @@ function xml_escape(string $value): string {
 }
 
 $entries = array(
-	array('loc' => canonical_url(), 'lastmod' => '2026-11-29', 'changefreq' => 'weekly', 'priority' => '1.0'),
-	array('loc' => canonical_url('about.php'), 'lastmod' => '2026-11-29', 'changefreq' => 'monthly', 'priority' => '0.8'),
-	array('loc' => canonical_url('services.php'), 'lastmod' => '2026-11-29', 'changefreq' => 'monthly', 'priority' => '0.9'),
-	array('loc' => canonical_url('product.php'), 'lastmod' => '2026-11-29', 'changefreq' => 'monthly', 'priority' => '0.8'),
+	array('loc' => canonical_url(), 'lastmod' => '2026-12-05', 'changefreq' => 'weekly', 'priority' => '1.0'),
+	array('loc' => canonical_url('about.php'), 'lastmod' => '2026-12-05', 'changefreq' => 'monthly', 'priority' => '0.8'),
+	array('loc' => canonical_url('services.php'), 'lastmod' => '2026-12-05', 'changefreq' => 'monthly', 'priority' => '0.9'),
+	array('loc' => canonical_url('policy-development.php'), 'lastmod' => '2026-12-05', 'changefreq' => 'monthly', 'priority' => '0.8'),
+	array('loc' => canonical_url('product.php'), 'lastmod' => '2026-12-05', 'changefreq' => 'monthly', 'priority' => '0.8'),
 	array('loc' => canonical_url('blog.php'), 'lastmod' => '2026-11-29', 'changefreq' => 'weekly', 'priority' => '0.8'),
 	array('loc' => canonical_url('tech-hub-program.php'), 'lastmod' => '2026-11-29', 'changefreq' => 'monthly', 'priority' => '0.7'),
-	array('loc' => canonical_url('contact.php'), 'lastmod' => '2026-11-29', 'changefreq' => 'yearly', 'priority' => '0.6'),
+	array('loc' => canonical_url('contact.php'), 'lastmod' => '2026-12-05', 'changefreq' => 'yearly', 'priority' => '0.6'),
+	array('loc' => canonical_url('downloads.php'), 'lastmod' => '2026-12-05', 'changefreq' => 'monthly', 'priority' => '0.5'),
 );
 
 foreach (load_posts() as $post) {

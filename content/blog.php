@@ -6,6 +6,24 @@
 	</div>
 </section>
 
+<section class="section section--tinted">
+	<div class="container">
+		<div class="section-intro">
+			<div>
+				<p class="kicker">Topics we cover</p>
+				<h2>Insights That Keep You Ahead</h2>
+			</div>
+			<p class="lead">Explore valuable articles on corporate leadership and strategy, technology and innovation, workplace productivity, and career development and upskilling.</p>
+		</div>
+		<ul class="audience-tags">
+			<li>Corporate Leadership &amp; Strategy</li>
+			<li>Technology &amp; Innovation</li>
+			<li>Workplace Productivity</li>
+			<li>Career Development &amp; Upskilling</li>
+		</ul>
+	</div>
+</section>
+
 <section class="section">
 	<div class="container">
 		<?php $posts = load_posts(); ?>
@@ -20,7 +38,7 @@
 							<span class="post-card__meta"><?php echo e(date('j M Y', strtotime($post['date']))); ?> &nbsp;&bull;&nbsp; <?php echo e($post['category'] ?? 'Insights'); ?></span>
 							<h3><?php echo e($post['title']); ?></h3>
 							<p><?php echo e($post['excerpt'] ?? ''); ?></p>
-							<a href="<?php echo e(post_url($post)); ?>">Read article &rarr;</a>
+							<a href="<?php echo e(post_url($post)); ?>">Read article</a>
 						</div>
 					</article>
 				<?php endforeach; ?>

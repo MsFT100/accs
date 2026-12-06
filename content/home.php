@@ -55,6 +55,11 @@ usort($carousel_images, static function ($a, $b) {
 	</div>
 </section>
 
+<?php
+$nita_variant = 'bar';
+include __DIR__ . '/partials/nita.php';
+?>
+
 <section class="section" id="about">
 	<div class="container about-grid">
 		<div>
@@ -73,13 +78,65 @@ usort($carousel_images, static function ($a, $b) {
 	</div>
 </section>
 
+<section class="section section--dark" id="consulting">
+	<div class="container consult-grid">
+		<div>
+			<p class="kicker">Consultancy services</p>
+			<h2>Policy Development Services</h2>
+			<p class="lead">Developing policies. Strengthening governance. Improving organisational performance.</p>
+			<p>We help organisations develop, review and update policies that provide clear direction, promote accountability and enhance operational effectiveness.</p>
+			<div class="section-actions">
+				<a class="btn btn--gold" href="<?php echo e(site_url('policy-development.php')); ?>">Explore Policy Development</a>
+				<a class="btn btn--outline" href="<?php echo e(site_url('contact.php?service=' . rawurlencode('Policy Development Services') . '&intent=proposal')); ?>">Request a Proposal</a>
+			</div>
+		</div>
+		<nav class="consult-panel" aria-label="Policy development capabilities">
+			<a href="<?php echo e(site_url('policy-development.php#policy-development')); ?>"><span>01</span><strong>Policy Development</strong></a>
+			<a href="<?php echo e(site_url('policy-development.php#policy-review')); ?>"><span>02</span><strong>Policy Review &amp; Updating</strong></a>
+			<a href="<?php echo e(site_url('policy-development.php#policy-frameworks')); ?>"><span>03</span><strong>Policy Frameworks &amp; Procedures</strong></a>
+			<a href="<?php echo e(site_url('policy-development.php#policy-implementation')); ?>"><span>04</span><strong>Policy Implementation Support</strong></a>
+		</nav>
+	</div>
+</section>
+
 <section class="section section--tinted" id="services">
 	<div class="container">
+		<div class="section-intro">
+			<div>
+				<p class="kicker">Our services</p>
+				<h2>Solutions That Elevate Performance</h2>
+			</div>
+			<p class="lead">Our core services include corporate training, tech innovations, seminars and conferences, and ISO certification support. Explore our courses, programs, and events designed to elevate your career and business performance.</p>
+		</div>
 		<div class="card-grid">
-			<article class="card"><span class="card__number">01</span><h3>Industry Seminars</h3><p>Insight-led seminars that keep teams current on industry trends and best practice.</p><a href="#events">See seminars &rarr;</a></article>
-			<article class="card"><span class="card__number">02</span><h3>Leadership Forums</h3><p>Focused forums where leaders exchange ideas on strategy, people and growth.</p><a href="#events">Explore forums &rarr;</a></article>
-			<article class="card"><span class="card__number">03</span><h3>Workshops &amp; Webinars</h3><p>Practical, hands-on sessions designed to build skills and deliver results.</p><a href="#courses">Browse workshops &rarr;</a></article>
-			<article class="card"><span class="card__number">04</span><h3>Networking Conferences</h3><p>Connect with peers, partners and industry experts at our conferences.</p><a href="#events">See events &rarr;</a></article>
+			<article class="card">
+				<span class="card__number">01</span>
+				<h3>Corporate Training</h3>
+				<p>Empowering teams with cutting-edge leadership, strategy, customer service and technical skills.</p>
+				<a href="<?php echo e(site_url('services.php#corporate-training')); ?>">Explore training</a>
+			</article>
+			<article class="card">
+				<span class="card__number">02</span>
+				<h3>Tech Innovations</h3>
+				<p>Driving digital transformation through our Tech-HUB Innovation Program and smart technology partnerships.</p>
+				<a href="<?php echo e(site_url('services.php#tech-innovations')); ?>">Explore innovation</a>
+			</article>
+			<article class="card">
+				<span class="card__number">03</span>
+				<h3>Seminars &amp; Conferences</h3>
+				<p>Enhancing knowledge sharing through high-impact seminars, workshops, webinars and leadership forums.</p>
+				<a href="<?php echo e(site_url('services.php#seminars')); ?>">Explore events</a>
+			</article>
+			<article class="card">
+				<span class="card__number">04</span>
+				<h3>ISO Certification Support</h3>
+				<p>Achieving global quality standards through practical ISO training and consultancy.</p>
+				<a href="<?php echo e(site_url('services.php#iso')); ?>">Explore certification</a>
+			</article>
+		</div>
+		<div class="section-actions">
+			<a class="btn btn--green" href="<?php echo e(site_url('services.php')); ?>">Explore All Services</a>
+			<a class="link-arrow" href="<?php echo e(site_url('contact.php')); ?>">Let&rsquo;s build success together</a>
 		</div>
 	</div>
 </section>
@@ -122,13 +179,21 @@ usort($carousel_images, static function ($a, $b) {
 
 <section class="section" id="events">
 	<div class="container">
-		<p class="kicker">Events</p>
-		<h2>Upcoming Training &amp; Corporate Events</h2>
+		<div class="section-intro">
+			<div>
+				<p class="kicker">Events</p>
+				<h2>Upcoming Training &amp; Corporate Events</h2>
+			</div>
+			<p class="lead">Stay updated on our latest industry seminars, leadership forums, workshops and webinars, and networking conferences. We bring together industry experts, professionals, and thought leaders to share insights, trends, and best practices.</p>
+		</div>
 		<div class="event-row">
-			<div><span>01</span><h3>Industry Seminars</h3></div>
-			<div><span>02</span><h3>Leadership Forums</h3></div>
-			<div><span>03</span><h3>Workshops &amp; Webinars</h3></div>
-			<div><span>04</span><h3>Networking Conferences</h3></div>
+			<div><span>01</span><h3>Industry Seminars</h3><p>Insight-led sessions on emerging trends, regulation and best practice.</p></div>
+			<div><span>02</span><h3>Leadership Forums</h3><p>Focused discussions where leaders exchange ideas on strategy, people and growth.</p></div>
+			<div><span>03</span><h3>Workshops &amp; Webinars</h3><p>Practical, hands-on learning designed to build skills and deliver immediate results.</p></div>
+			<div><span>04</span><h3>Networking Conferences</h3><p>Connect with peers, partners and industry experts to share ideas and opportunities.</p></div>
+		</div>
+		<div class="section-actions">
+			<a class="btn btn--green" href="<?php echo e(site_url('contact.php?service=' . rawurlencode('Seminars & Conferences'))); ?>">Plan an Event</a>
 		</div>
 	</div>
 </section>
@@ -137,9 +202,15 @@ usort($carousel_images, static function ($a, $b) {
 	<div class="container pool__grid">
 		<div>
 			<p class="kicker">African Pool Pros</p>
-			<h2>The Home of Africa&rsquo;s 8 Ball Pool Champions</h2>
-			<p>Born in Africa, built for the world &mdash; African Pool Pros is a skill-based online 8 Ball Pool game connecting players across Africa and beyond. Play. Win. Withdraw. Repeat.</p>
-			<p>Compete in tournaments and ranked matches, earn rewards, climb leaderboards and enjoy real-time challenges with an authentic African vibe. Powered by The TechHub Innovation Program.</p>
+			<h2>The Ultimate Online Pool Game Experience</h2>
+			<p>African Pool Pros is our innovative online pool gaming platform, connecting players across Africa. Compete in tournaments and ranked matches, earn rewards, climb leaderboards and enjoy real-time challenges with an authentic African vibe.</p>
+			<ul class="pool__features">
+				<li>Compete in tournaments &amp; ranked matches</li>
+				<li>Earn rewards &amp; climb leaderboards</li>
+				<li>Exciting gameplay with real-time challenges</li>
+			</ul>
+			<p>Whether you&rsquo;re a casual player or a competitive pro, African Pool Pros brings the thrill of billiards right to your fingertips. Powered by the ACCS Tech-HUB Innovation Program.</p>
+			<p class="pool__hashtags">#AfricanPoolPros &nbsp; #RackEmAfricanStyle &nbsp; #PlaySmartWinBig &nbsp; #PureFairPlay</p>
 			<div class="pool__tags">
 				<a href="https://africanpoolpros.com/home/leaderboard" target="_blank" rel="noopener">Leaderboards</a>
 				<a href="https://africanpoolpros.com/home/live-events" target="_blank" rel="noopener">Live &amp; Events</a>
@@ -166,7 +237,7 @@ usort($carousel_images, static function ($a, $b) {
 			<p class="home-contact__intro">Have questions? Need customized training? We&rsquo;d love to hear from you!</p>
 		</div>
 		<div class="home-contact__details">
-			<p><span>Visit</span>Red Commercial Complex, Duldul Phase 1,<br>Mombasa Road, Nairobi, Kenya</p>
+			<p><span>Head office</span>Red Commercial Complex, Duldul Phase 1,<br>Mombasa Road, Nairobi, Kenya</p>
 			<p><span>Call</span><a href="<?php echo e(SITE_PHONE_1_LINK); ?>"><?php echo e(SITE_PHONE_1); ?></a><br><a href="<?php echo e(SITE_PHONE_2_LINK); ?>"><?php echo e(SITE_PHONE_2); ?></a></p>
 			<p><span>Email</span><a href="mailto:<?php echo e(SITE_EMAIL); ?>"><?php echo e(SITE_EMAIL); ?></a><br><a href="mailto:<?php echo e(SITE_EMAIL_2); ?>"><?php echo e(SITE_EMAIL_2); ?></a></p>
 		</div>

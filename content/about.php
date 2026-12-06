@@ -25,15 +25,22 @@
 	</div>
 </section>
 
+<?php
+$nita_variant = 'full';
+include __DIR__ . '/partials/nita.php';
+?>
+
 <section class="section section--tinted">
 	<div class="container">
 		<p class="kicker">What guides us</p>
 		<h2>Our Core Values</h2>
-		<div class="card-grid">
+		<p class="lead">These values shape how we work with every client, partner and learner.</p>
+		<div class="values-grid">
 			<article class="card"><span class="card__number">01</span><h3>Effectiveness</h3><p>Delivering impactful solutions that make a measurable difference.</p></article>
 			<article class="card"><span class="card__number">02</span><h3>Integrity</h3><p>Upholding ethical standards in every engagement.</p></article>
 			<article class="card"><span class="card__number">03</span><h3>Professionalism</h3><p>Committed to excellence in delivery and conduct.</p></article>
 			<article class="card"><span class="card__number">04</span><h3>Innovation</h3><p>Driving new ideas and approaches to learning.</p></article>
+			<article class="card"><span class="card__number">05</span><h3>Consistency</h3><p>Ensuring reliable, long-term success for our clients and partners.</p></article>
 		</div>
 	</div>
 </section>
@@ -45,3 +52,4 @@
 		<div class="hero__actions"><a class="btn btn--gold" href="<?php echo e(site_url('contact.php')); ?>">Contact Us</a></div>
 	</div>
 </section>
+

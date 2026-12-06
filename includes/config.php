@@ -34,6 +34,23 @@ define('SITE_PHONE_2', '+254 20 266 3120');
 define('SITE_PHONE_2_LINK', 'tel:+254202663120');
 define('SITE_ADDRESS', 'Red Commercial Complex, Duldul Phase 1, Mombasa Road, Nairobi, Kenya');
 
+/**
+ * Institutional accreditation and technology partnership details.
+ *
+ * Update the NITA values here once the certificate and the exact public
+ * wording have been confirmed. The certificate button only becomes a
+ * download link when the certificate file exists at NITA_CERTIFICATE_PATH.
+ */
+define('NITA_NAME', 'National Industrial Training Authority');
+define('NITA_ABBR', 'NITA');
+define('NITA_REG_NO', 'NITA/TRN/924');
+define('NITA_URL', 'https://www.nita.go.ke/');
+define('NITA_STATEMENT', 'ACCS is a NITA-recognised training provider, accredited to offer industrial training services in Kenya.');
+define('NITA_CERTIFICATE_PATH', 'downloads/nita-certificate.jpg');
+
+define('CRONE_NAME', 'Crone-Tech Limited');
+define('CRONE_URL', 'https://www.crone-tech.co.ke/');
+
 $images = array(
 	'hero'        => 'hero.jpg',
 	'about'       => 'about.jpg',
@@ -42,6 +59,7 @@ $images = array(
 	'webinar'     => 'webinar.jpg',
 	'conference'  => 'conference.jpg',
 	'tech'        => 'tech.jpg',
+	'nita'        => 'nita-logo.png',
 	'logo'        => 'logo.png',
 	'favicon'     => 'favicon.ico',
 );

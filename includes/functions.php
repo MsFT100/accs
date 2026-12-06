@@ -15,6 +15,39 @@ function render_page(string $partial, array $data = []): void {
 }
 
 /**
+ * NITA certificate helpers.
+ *
+ * The certificate is optional: until the file at NITA_CERTIFICATE_PATH
+ * exists the site shows a request link instead of a download that would 404.
+ */
+function nita_certificate_path(): string {
+	return __DIR__ . '/../' . NITA_CERTIFICATE_PATH;
+}
+
+function nita_certificate_available(): bool {
+	return is_file(nita_certificate_path());
+}
+
+function nita_certificate_url(): string {
+	$url = site_url(NITA_CERTIFICATE_PATH);
+	$path = nita_certificate_path();
+
+	return is_file($path) ? $url . '?v=' . filemtime($path) : $url;
+}
+
+function nita_certificate_extension(): string {
+	return strtolower((string) pathinfo(NITA_CERTIFICATE_PATH, PATHINFO_EXTENSION));
+}
+
+function nita_certificate_is_image(): bool {
+	return in_array(nita_certificate_extension(), ['jpg', 'jpeg', 'png', 'webp'], true);
+}
+
+function nita_certificate_is_pdf(): bool {
+	return nita_certificate_extension() === 'pdf';
+}
+
+/**
  * Flat-file blog helpers.
  */
 function posts_directory(): string {

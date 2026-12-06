@@ -39,6 +39,13 @@
 			<p class="kicker">Play and compete</p>
 			<h2>The Home of Africa&rsquo;s 8 Ball Pool Champions</h2>
 			<p>Play. Win. Withdraw. Repeat. Compete in tournaments and ranked matches, earn rewards, climb leaderboards and enjoy real-time challenges with an authentic African vibe.</p>
+			<ul class="pool__features">
+				<li>Compete in tournaments &amp; ranked matches</li>
+				<li>Earn rewards &amp; climb leaderboards</li>
+				<li>Exciting gameplay with real-time challenges</li>
+			</ul>
+			<p>Whether you&rsquo;re a casual player or a competitive pro, African Pool Pros brings the thrill of billiards right to your fingertips.</p>
+			<p class="pool__hashtags">#AfricanPoolPros &nbsp; #RackEmAfricanStyle &nbsp; #PlaySmartWinBig &nbsp; #PureFairPlay</p>
 			<div class="pool__tags">
 				<a href="https://africanpoolpros.com/home/leaderboard" target="_blank" rel="noopener">Leaderboards</a>
 				<a href="https://africanpoolpros.com/home/live-events" target="_blank" rel="noopener">Live &amp; Events</a>
