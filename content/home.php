@@ -106,7 +106,7 @@ include __DIR__ . '/partials/nita.php';
 				<p class="kicker">Our services</p>
 				<h2>Solutions That Elevate Performance</h2>
 			</div>
-			<p class="lead">Our core services include corporate training, tech innovations, seminars and conferences, and ISO certification support. Explore our courses, programs, and events designed to elevate your career and business performance.</p>
+			<p class="lead">Our core services include corporate training, tech innovations, seminars and conferences, quality management and ISO certification support. Explore our courses, programs, and events designed to elevate your career and business performance.</p>
 		</div>
 		<div class="card-grid">
 			<article class="card">
@@ -193,7 +193,7 @@ include __DIR__ . '/partials/nita.php';
 			<div><span>04</span><h3>Networking Conferences</h3><p>Connect with peers, partners and industry experts to share ideas and opportunities.</p></div>
 		</div>
 		<div class="section-actions">
-			<a class="btn btn--green" href="<?php echo e(site_url('contact.php?service=' . rawurlencode('Seminars & Conferences'))); ?>">Plan an Event</a>
+			<a class="btn btn--green" href="<?php echo e(site_url('contact.php?service=' . rawurlencode('Seminars & Conferences') . '&intent=proposal')); ?>">Request a Proposal</a>
 		</div>
 	</div>
 </section>

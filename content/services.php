@@ -42,7 +42,7 @@
 				<span class="card__number">04</span>
 				<h3>Seminars &amp; Conferences</h3>
 				<p>High-impact seminars, workshops, and conferences tailored to different industries and designed for meaningful knowledge sharing.</p>
-				<a href="<?php echo e(site_url('contact.php')); ?>">Plan an event</a>
+				<a href="<?php echo e(site_url('contact.php?service=' . rawurlencode('Seminars & Conferences') . '&intent=proposal')); ?>">Request a Proposal</a>
 			</article>
 		</div>
 
@@ -202,7 +202,7 @@ include __DIR__ . '/partials/nita.php';
 			<h2>Insight-Led Seminars</h2>
 			<p class="lead">We organise and facilitate high-impact seminars, leadership forums, workshops, webinars, and networking conferences tailored to different industries.</p>
 			<p>Our events bring together industry experts, professionals, and thought leaders to share insights, trends, and best practices.</p>
-			<a class="btn btn--green" href="<?php echo e(site_url('contact.php')); ?>">Request an Event</a>
+			<a class="btn btn--green" href="<?php echo e(site_url('contact.php?service=' . rawurlencode('Seminars & Conferences') . '&intent=proposal')); ?>">Request a Proposal</a>
 		</div>
 	</div>
 </section>
