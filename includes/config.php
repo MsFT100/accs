@@ -46,7 +46,7 @@ define('NITA_ABBR', 'NITA');
 define('NITA_REG_NO', 'NITA/TRN/924');
 define('NITA_URL', 'https://www.nita.go.ke/');
 define('NITA_STATEMENT', 'ACCS is a NITA-recognised training provider, accredited to offer industrial training services in Kenya.');
-define('NITA_CERTIFICATE_PATH', 'downloads/nita-certificate.jpg');
+define('NITA_CERTIFICATE_PATH', 'downloads/AfricanCentreforCorporateStudies.PDF');
 
 define('CRONE_NAME', 'Crone-Tech Limited');
 define('CRONE_URL', 'https://www.crone-tech.co.ke/');

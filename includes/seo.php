@@ -3,7 +3,7 @@
  * SEO head output. Page data is supplied by render_page().
  *
  * Supported optional page data:
- *   page_title, page_description, page_image, page_image_alt,
+ *   page_title, page_description, page_keywords, page_image, page_image_alt,
  *   canonical_path, page_og_type, page_published, page_modified,
  *   page_headline, page_section, page_author, page_robots, page_breadcrumbs
  */
@@ -223,6 +223,9 @@ $json_flags = JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | J
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?php echo e($title); ?></title>
 <meta name="description" content="<?php echo e($description); ?>">
+<?php if (!empty($page_keywords)) : ?>
+<meta name="keywords" content="<?php echo e($page_keywords); ?>">
+<?php endif; ?>
 <meta name="robots" content="<?php echo e($robots); ?>">
 <meta name="author" content="<?php echo e($author); ?>">
 <meta name="theme-color" content="#123b32">
